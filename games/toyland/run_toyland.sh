@@ -1,2 +1,2 @@
 #!/usr/bin/env sh
-python3 toyland.py
+exec python3 "$(dirname "$0")/src/toyland.py" "$@"

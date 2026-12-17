@@ -1,3 +1,2 @@
 #!/usr/bin/env sh
-cd "$(dirname "$0")" || exit 1
-python3 pirate_island.py
+exec python3 "$(dirname "$0")/src/pirate_island.py" "$@"

@@ -1,2 +1,2 @@
 #!/usr/bin/env sh
-python3 cave_of_the_troll.py
+exec python3 "$(dirname "$0")/src/cave_of_the_troll.py" "$@"

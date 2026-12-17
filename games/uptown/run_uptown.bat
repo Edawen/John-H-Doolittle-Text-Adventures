@@ -1,2 +1,2 @@
 @echo off
-py uptown.py
+py -3.12 "%~dp0src\uptown.py" %*

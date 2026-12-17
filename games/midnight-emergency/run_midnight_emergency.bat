@@ -1,2 +1,2 @@
 @echo off
-py midnight_emergency.py
+py -3.12 "%~dp0src\midnight_emergency.py" %*

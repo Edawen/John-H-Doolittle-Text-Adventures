@@ -1,2 +1,2 @@
 #!/usr/bin/env sh
-python3 cursed_castle.py
+exec python3 "$(dirname "$0")/src/cursed_castle.py" "$@"

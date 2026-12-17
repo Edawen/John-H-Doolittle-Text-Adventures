@@ -1,10 +1,2 @@
 @echo off
-setlocal
-cd /d "%~dp0"
-where py >nul 2>nul
-if %errorlevel%==0 (
-    py boardwalk.py
-) else (
-    python boardwalk.py
-)
-endlocal
+py -3.12 "%~dp0src\boardwalk.py" %*

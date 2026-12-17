@@ -1,2 +1,2 @@
 @echo off
-py toyland.py
+py -3.12 "%~dp0src\toyland.py" %*

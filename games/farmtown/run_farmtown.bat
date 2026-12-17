@@ -1,2 +1,2 @@
 @echo off
-py "%~dp0farmtown.py"
+py -3.12 "%~dp0src\farmtown.py" %*

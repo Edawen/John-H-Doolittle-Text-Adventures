@@ -16,10 +16,10 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-# Allow the tests to import boardwalk.py from the project root when unittest
+# Allow the tests to import boardwalk.py from src when unittest
 # discovery is launched with ``python -m unittest discover -s tests``.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT))
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 import boardwalk  # noqa: E402
 
@@ -98,12 +98,12 @@ class BoardwalkTests(unittest.TestCase):
 
     def test_documented_redirected_solution_wins_game(self) -> None:
         """The distributed solution must remain usable through stdin redirection."""
-        solution_path = PROJECT_ROOT / "docs" / "Boardwalk-solution.txt"
+        solution_path = PROJECT_ROOT / "docs" / "walkthroughs" / "Boardwalk-solution.txt"
         solution = solution_path.read_text(encoding="utf-8")
         self.assertTrue(solution.startswith("\n"))
 
         completed = subprocess.run(
-            [sys.executable, str(PROJECT_ROOT / "boardwalk.py")],
+            [sys.executable, str(PROJECT_ROOT / "src" / "boardwalk.py")],
             input=solution,
             text=True,
             capture_output=True,
