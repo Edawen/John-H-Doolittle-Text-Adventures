@@ -20,7 +20,7 @@ are deliberately NOT implemented here.  The supplied source did not include
 the external REPORT.DTA data/schema or enough information to recreate the full
 reporting environment safely.  The Python port therefore contains no student
 name/number prompt, command-history logging, session statistics, or classroom
-report-file updates.  See docs/LEGACY_REPORTING_SYSTEM.md for a historical
+report-file updates.  See docs/history/LEGACY_REPORTING_SYSTEM.md for a historical
 analysis of that removed subsystem.
 
 SAVE FILE
@@ -39,7 +39,7 @@ unreachable.  This port accepts DRINK and IMBIBE as the apparently intended
 verbs while preserving their original response.
 
 Python port version: 1.0.4 (2026)
-Standard-library only. Tested with Python 3.10+.
+Standard-library only. Development baseline is Python 3.12+.
 """
 
 from __future__ import annotations

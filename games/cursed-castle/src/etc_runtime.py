@@ -23,6 +23,14 @@ def unique_pairs(pairs: list[tuple[str, object]]) -> dict:
 
 
 def identity() -> dict:
+    """Explain damaged installations without trying to write into the installation directory."""
+    try:
+        return load_identity()
+    except (ValueError, OSError) as error:
+        raise SystemExit(f"Cannot load etc-identity.json. Restore the game files. {error}") from None
+
+
+def load_identity() -> dict:
     """Load the selected project's identity from source or read-only bundle resources."""
     root = Path(sys._MEIPASS) if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[1]
     info = json.loads((root / "etc-identity.json").read_text(encoding="utf-8"),

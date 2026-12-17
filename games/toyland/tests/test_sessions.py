@@ -7,6 +7,7 @@ in temporary profiles, including when a maintainer runs unittest directly.
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -124,6 +125,23 @@ class Sessions(unittest.TestCase):
 
     def test_usage(self):
         self.assertIn(str(self.slot.parent), self.invoke("", "--help", binary=self.exe))
+
+
+class MissingIdentity(unittest.TestCase):
+    """Exercise a damaged source installation away from the maintained checkout."""
+
+    def test_missing_or_duplicate_identity_stops_before_startup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            shutil.copytree(ROOT / "src", home / "src")
+            for invalid in (None, '{"title": "first", "title": "second"}'):
+                if invalid:
+                    (home / "etc-identity.json").write_text(invalid, encoding="utf-8")
+                result = subprocess.run([sys.executable, "-B", str(home / "src" / SCRIPT.name)],
+                                        cwd=tmp, capture_output=True, text=True, input="", timeout=10)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Cannot load etc-identity.json", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
 
 
 class AtomicSave(unittest.TestCase):
