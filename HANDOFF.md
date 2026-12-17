@@ -8,6 +8,10 @@ Keep the original Turbo BASIC sources, attribution, game-specific data and histo
 
 Version authority is the game module's `VERSION`. Tags follow `<slug>-v<version>`. Keep published payloads and both checksum files together indefinitely. A correction requires a newly authorized version. Do not move tags or replace historical assets.
 
+## Verified private releases
+
+All nine private prereleases and 54 downloadable assets passed [download verification](docs/RELEASE_EVIDENCE.md). Use the [per-file hashes](docs/RELEASE_ASSETS.csv) to identify the exact builds for independent Windows testing.
+
 ## Scope
 
 Private testing only. The catalog and release notes distinguish host validation from confirmation on a clean Windows PC without Python. The author article stays outside source history. All rights decisions remain with the owner.

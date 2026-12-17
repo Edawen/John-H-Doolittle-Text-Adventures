@@ -12,7 +12,7 @@ Expected SHA-256 is `113d4dfdbbc56dc9b865c9f75d38cd0da82f0d7094187e6f7a803fe6eef
 
 Run `make setup` before using development targets. It creates a local `.venv` and installs the exact Windows wheels listed with hashes in `requirements-build.txt`. For a different supported interpreter, pass the same override to every target, for example `make setup PYTHON="py -3.13"`. Availability of matching wheels and qualification on later interpreters must be checked separately. For a dedicated external environment set `ETC_VENV` to an absolute virtual environment path. Setup uses pip, so the first install needs a package index or a local wheel directory supplied through `PIP_FIND_LINKS` and `PIP_NO_INDEX=1`.
 
-The collection Makefile creates a single root environment after checking the common lock across the nine game folders. From an individual folder `make setup` creates a game-specific environment. The source ZIP contains that game's complete folder and a README pointing back to the collection online. No build step requires another game's engine or access to ETC infrastructure.
+The collection Makefile creates a single root environment and checks the common lock across the nine game folders. From an individual folder `make setup` creates a game-specific environment. The source ZIP contains that game's complete folder and a README pointing back to the collection online. No build step requires another game's engine or access to ETC infrastructure.
 
 | Command | What it does |
 |---|---|

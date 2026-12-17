@@ -1,5 +1,9 @@
 # Collection history
 
+## 2026-12-16 · Download verification
+
+Published nine private prereleases and verified all six assets per game. The [release ledger](docs/RELEASE_EVIDENCE.md) records every tag and its verified downloads.
+
 ## 2026-12-16 · First Windows prerelease series
 
 The nine original Python ports entered the collection in `c98590b` alongside their Turbo BASIC originals, prior tests and documentation. Subsequent changes added per-user storage, compatibility tests, standalone Windows console builds and per-game release preparation. Each game owns its version history. This collection has no independent game version.

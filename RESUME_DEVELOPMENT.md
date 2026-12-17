@@ -1,5 +1,7 @@
 # Resuming work
 
+Start with the [verified release ledger](docs/RELEASE_EVIDENCE.md) and [download hashes](docs/RELEASE_ASSETS.csv).
+
 1. Confirm access to the private collection, inspect `git status --short --branch` and `git log -5 --oneline`, and preserve any local changes.
 2. Read [handoff](HANDOFF.md), [open items](TODO.md) and the selected game's change history. Use the [game index](README.md#master-game-index).
 3. Follow the [build guide](docs/BUILD.md). Run `make setup`, `make check` and `make run GAME=boardwalk`. Choose another slug as needed.
