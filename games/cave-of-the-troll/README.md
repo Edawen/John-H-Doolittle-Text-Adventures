@@ -1,62 +1,21 @@
-# Cave of the Troll by John H Doolittle
+# Cave of the Troll
 
-**Python port version: 1.0.0**
+[All nine adventures](../../README.md) · [About the Author and His Research](../../README.md#about-the-author-and-his-research) · [Private release v1.0.1](https://github.com/Edawen/John-H-Doolittle-Text-Adventures/releases/tag/cave-of-the-troll-v1.0.1)
 
-An eight-room cave adventure in which the player solves the broom/key sequence, collects four coins worth exactly 41 cents, and pays the troll to escape.
+A free carnival attraction turns out to have a rather demanding gatekeeper.
 
-The supplied description attributes the original Turbo BASIC game to **John H. Doolittle**, says it was used in his *Scientific Thinking in Psychology* class at California State University, California, dates it to **circa 1990** with updates through 1996, and says the source was released in 2023. The untouched supplied BASIC source is retained under `docs/`.
+**Original game and Turbo BASIC source by John H. Doolittle.** This is the supplied Python adaptation with Windows distribution, storage maintenance and regression testing by Edward Teach Computing. The source materials establish no general redistribution license. See [original provenance](docs/SOURCE_AND_COPYRIGHT.md) and [rights](NOTICE.md).
 
-## Run
+## Play
 
-Windows 10/11:
+On Windows x64, verify and extract `cave-of-the-troll-v1.0.1-Windows-x64.zip`. Open `cave-of-the-troll-v1.0.1-Windows-x64.exe` in the extracted folder. No Python installation or ETC services are needed. [Player guide](docs/PLAYER.md) · [Install and verify](INSTALL.md)
 
-```bat
-py cave_of_the_troll.py
-```
+## Develop
 
-Or double-click/run the included launcher. Linux/macOS:
+Use Python 3.12+ and GNU Make in this game directory. Run `make setup`, `make check`, `make run` and `make release`. To play the source directly, run `py -3.12 src\cave_of_the_troll.py`. The [build guide](docs/BUILD.md) explains each target.
 
-```sh
-python3 cave_of_the_troll.py
-```
+[Python entry point](src/cave_of_the_troll.py) · [Testing](docs/TESTING.md) · [Release notes](docs/RELEASE_NOTES.md) · [Change history](CHANGELOG.md) · [Handoff](HANDOFF.md) · [Open work](TODO.md)
 
-The port uses only the Python standard library. No compilation, Makefile, or third-party package is required.
+The game keeps its own copy of `src/adventure_engine.py`. No other game folder is needed.
 
-## Complete automated walkthrough
-
-A verified start-to-finish command file is included in `docs/Cave-of-the-Troll-solution.txt`. On Windows CMD:
-
-```bat
-py cave_of_the_troll.py < docs\Cave-of-the-Troll-solution.txt
-```
-
-On a POSIX shell:
-
-```sh
-python3 cave_of_the_troll.py < docs/Cave-of-the-Troll-solution.txt
-```
-
-The leading blank line(s) in the solution file satisfy the game's introductory `Press ENTER` prompt(s). **Do not delete them.**
-
-## Save and restore
-
-Use `SAVE GAME` and `RESTORE GAME`. The portable JSON save is named:
-
-`cave_of_the_troll_by_john_h_doolittle_save.json`
-
-The filename is game-specific so these ports can be run from the same directory without overwriting one another's saves. The turn counter is intentionally session-local and is not written to the save, matching the practical behavior of restarting the old program and then restoring gameplay state.
-
-## Project layout
-
-- `cave_of_the_troll.py` — game-specific Python implementation with internal documentation.
-- `adventure_engine.py` — documented common runtime copied into this project so the ZIP is self-contained.
-- `README.md` — this file.
-- `run_*.bat` / `run_*.sh` — convenience launchers.
-- `docs/` — original Turbo BASIC source, solution file, architecture/conversion/provenance/reporting documentation.
-- `tests/` — regression and full redirected-input solution tests.
-
-## Preservation policy
-
-Gameplay data and dependencies needed to solve the adventure were ported. The old classroom/session-analysis subsystem was **not** ported: no student name-number prompt, `REPORT.DTA`, `TROLDATA.TXT`, command-history recording, elapsed-time aggregation, or related statistics are active in the Python program. See `docs/LEGACY_REPORTING_SYSTEM.md` and `docs/PRESERVED_AND_REMOVED.md`.
-
-The original BASIC file is preserved unchanged. SHA-256: `7ff46bacf4b6a31a3ee58fbd845ff3da789a2a7640a2fbd7b9275560e8b77bd7`.
+The Windows package is a private prerelease. Automated qualification covers the development host. Independent Windows testing without Python remains open.
